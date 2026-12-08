@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,13 +9,14 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
     <header class="header">
         <div class="logo">
 
-        <h1>Inventrixa</h1>
-        <p>Inventory and Order Management System</p>
+            <h1>Inventrixa</h1>
+            <p>Inventory and Order Management System</p>
         </div>
 
         <div class="search">
@@ -23,219 +25,223 @@
 
         <div class="user">
 
-    <div class="notification-wrapper">
+            <div class="notification-wrapper">
 
-        <span id="notificationButton">
-            <i class="fa-solid fa-bell"></i><br>
-            Notifications
-        </span>
+                <span id="notificationButton">
+                    <i class="fa-solid fa-bell"></i><br>
+                    Notifications
+                </span>
 
-        <div class="notification-panel" id="notificationPanel">
+                <div class="notification-panel" id="notificationPanel">
 
-            <h3>Notifications</h3>
+                    <h3>Notifications</h3>
 
-            <div class="notification">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-                <p>Cooking Oil is critically low.</p>
+                    <div class="notification">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Cooking Oil is critically low.</p>
+                    </div>
+
+                    <div class="notification">
+                        <i class="fa-solid fa-box"></i>
+                        <p>New order ORD-004 received.</p>
+                    </div>
+
+                    <div class="notification">
+                        <i class="fa-solid fa-truck"></i>
+                        <p>Order ORD-002 has been shipped.</p>
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="notification">
-                <i class="fa-solid fa-box"></i>
-                <p>New order ORD-004 received.</p>
-            </div>
-
-            <div class="notification">
-                <i class="fa-solid fa-truck"></i>
-                <p>Order ORD-002 has been shipped.</p>
-            </div>
+            <span>
+                <i class="fa-solid fa-user"></i><br>
+                Paul
+            </span>
 
         </div>
-
-    </div>
-
-    <span>
-        <i class="fa-solid fa-user"></i><br>
-        Paul
-    </span>
-
-</div>
     </header>
 
     <div class="container">
 
-       <aside class="sidebar">
+        <aside class="sidebar">
 
-    <ul>
+            <ul>
 
-       <li><a href="index.html" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="index.html" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
 
-        <li><a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a></li>
+                <li><a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a></li>
 
-        <li><a href="add-product.html"><i class="fa-solid fa-square-plus"></i> Add Product</a></li>
+                <li><a href="add-product.html"><i class="fa-solid fa-square-plus"></i> Add Product</a></li>
 
-        <li><a href="categories.html"><i class="fa-solid fa-tags"></i> Categories</a></li>
-        
-        <li><a href="#"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+                <li><a href="categories.html"><i class="fa-solid fa-tags"></i> Categories</a></li>
 
-        <li><a href="#"><i class="fa-solid fa-users"></i> Customers</a></li>
+                <li><a href="#"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
 
-        <li><a href="suppliers.html"><i class="fa-solid fa-truck"></i>Suppliers</a></li>
+                <li><a href="#"><i class="fa-solid fa-users"></i> Customers</a></li>
 
-        <li><a href="sales.html"><i class="fa-solid fa-cash-register"></i> Sales</a></li>
+                <li><a href="suppliers.html"><i class="fa-solid fa-truck"></i>Suppliers</a></li>
 
-        <li><a href="reports.html"><i class="fa-solid fa-chart-pie"></i>Reports</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cash-register"></i> Sales</a></li>
 
-        <li><a href="settings.html"> <i class="fa-solid fa-gear"></i>Settings</a></li>
+                <li><a href="reports.html"><i class="fa-solid fa-chart-pie"></i>Reports</a></li>
 
-        <li><a href="login.html"> <i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+                <li><a href="settings.html"> <i class="fa-solid fa-gear"></i>Settings</a></li>
 
-    </ul>
+                <li><a href="stock-movements.html"> <i class="fa-solid fa-exchange-alt"></i>Stock Movements </a></li>
 
-</aside>
+                <li><a href="login.html"> <i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
 
-       
-<main>
+            </ul>
 
-    <h2>Dashboard</h2>
+        </aside>
 
-    <!-- Dashboard Cards -->
-    <div class="dashboard-cards">
 
-        <div class="card">
-            <h3>Total Products</h3>
-            <p>245</p>
-        </div>
+        <main>
 
-        <div class="card">
-            <h3>Suppliers</h3>
-            <p>18</p>
-        </div>
+            <h2>Dashboard</h2>
 
-        <div class="card">
-            <h3>Total Sales</h3>
-            <p>KSh 1,250,000</p>
-        </div>
+            <!-- Dashboard Cards -->
+            <div class="dashboard-cards">
 
-        <div class="card">
-            <h3>Low Stock</h3>
-            <p>12</p>
-        </div>
-    </div>    
-    
-    <div class="charts">
+                <div class="card">
+                    <h3>Total Products</h3>
+                    <p>245</p>
+                </div>
 
-        <div class="chart-container">
-            <h2>Sales Overview</h2>
-            <canvas id="salesChart"></canvas>
-        </div>
+                <div class="card">
+                    <h3>Suppliers</h3>
+                    <p>18</p>
+                </div>
 
-        <div class="chart-container">
-            <h2>Top Products</h2>
-            <canvas id="topProductsChart"></canvas>
-        </div>
+                <div class="card">
+                    <h3>Total Sales</h3>
+                    <p>KSh 1,250,000</p>
+                </div>
 
-        <div class="chart-container">
-            <h2>Inventory by Category</h2>
-            <canvas id="inventoryChart"></canvas>
-        </div>
+                <div class="card">
+                    <h3>Low Stock</h3>
+                    <p>12</p>
+                </div>
+            </div>
+
+            <div class="charts">
+
+                <div class="chart-container">
+                    <h2>Sales Overview</h2>
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h2>Top Products</h2>
+                    <canvas id="topProductsChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h2>Inventory by Category</h2>
+                    <canvas id="inventoryChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- 👇 ADD THE RECENT ORDERS SECTION HERE -->
+
+            <section class="recent-orders">
+
+                <h2>Recent Orders</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>ORD-001</td>
+                            <td>Paul Odhiambo</td>
+                            <td>Pending</td>
+                            <td>KSh 2,500</td>
+                        </tr>
+
+                        <tr>
+                            <td>ORD-002</td>
+                            <td>Petterson Alvarez</td>
+                            <td>Shipped</td>
+                            <td>KSh 7,800</td>
+                        </tr>
+
+                        <tr>
+                            <td>ORD-003</td>
+                            <td>Nina Mwangi</td>
+                            <td>Delivered</td>
+                            <td>KSh 5,400</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+            <section class="low-stock">
+                <h2>Low Stock Alerts</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Current Stock</th>
+                            <th>Minimum Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Sugar</td>
+                            <td>8</td>
+                            <td>20</td>
+                            <td class="low">Low Stock</td>
+                        </tr>
+
+                        <tr>
+                            <td>Milk</td>
+                            <td>12</td>
+                            <td>25</td>
+                            <td class="low">Low Stock</td>
+                        </tr>
+
+                        <tr>
+                            <td>Cooking Oil</td>
+                            <td>5</td>
+                            <td>15</td>
+                            <td class="critical">Critical</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </section>
+
+        </main>
+
+
+
 
     </div>
 
-    <!-- 👇 ADD THE RECENT ORDERS SECTION HERE -->
-
-    <section class="recent-orders">
-
-        <h2>Recent Orders</h2>
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Order ID</th>
-                    <th>Customer</th>
-                    <th>Status</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <td>ORD-001</td>
-                    <td>Paul Odhiambo</td>
-                    <td>Pending</td>
-                    <td>KSh 2,500</td>
-                </tr>
-
-                <tr>
-                    <td>ORD-002</td>
-                    <td>Petterson Alvarez</td>
-                    <td>Shipped</td>
-                    <td>KSh 7,800</td>
-                </tr>
-
-                <tr>
-                    <td>ORD-003</td>
-                    <td>Nina Mwangi</td>
-                    <td>Delivered</td>
-                    <td>KSh 5,400</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-    </section>
-
-    <section class="low-stock"><h2>Low Stock Alerts</h2>
-
-    <table>
-
-        <thead>
-            <tr>
-                <th>Product</th>
-                <th>Current Stock</th>
-                <th>Minimum Stock</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-            <tr>
-                <td>Sugar</td>
-                <td>8</td>
-                <td>20</td>
-                <td class="low">Low Stock</td>
-            </tr>
-
-            <tr>
-                <td>Milk</td>
-                <td>12</td>
-                <td>25</td>
-                <td class="low">Low Stock</td>
-            </tr>
-
-            <tr>
-                <td>Cooking Oil</td>
-                <td>5</td>
-                <td>15</td>
-                <td class="critical">Critical</td>
-            </tr>
-
-        </tbody>
-
-    </table>
-</section>
-
-</main>
-    
-
-        
-
-    </div>
-
-<script src="js/script.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
+
 </html>

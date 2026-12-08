@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Movements - Inventrixa</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h1>Inventrixa</h1>
+            <p>Inventory and Order Management System</p>
+        </div>
+
+        <div class="user">
+            <span><i class="fa-solid fa-bell"></i></span>
+            <span><i class="fa-solid fa-user"></i> Paul</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <ul>
+                <li><a href="index.html">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard
+                    </a></li>
+
+                <li><a href="products.html">
+                        <i class="fa-solid fa-boxes-stacked"></i> Inventory
+                    </a></li>
+
+                <li><a href="add-product.html">
+                        <i class="fa-solid fa-square-plus"></i> Add Product
+                    </a></li>
+
+                <li><a href="stock-movements.html" class="active">
+                        <i class="fa-solid fa-arrows-left-right"></i> Stock Movements
+                    </a></li>
+
+                <li><a href="categories.html">
+                        <i class="fa-solid fa-tags"></i> Categories
+                    </a></li>
+
+                <li><a href="orders.html">
+                        <i class="fa-solid fa-cart-shopping"></i> Orders
+                    </a></li>
+
+                <li><a href="customers.html">
+                        <i class="fa-solid fa-users"></i> Customers
+                    </a></li>
+
+                <li><a href="suppliers.html">
+                        <i class="fa-solid fa-truck"></i> Suppliers
+                    </a></li>
+
+                <li><a href="sales.html">
+                        <i class="fa-solid fa-cash-register"></i> Sales
+                    </a></li>
+
+                <li><a href="reports.html">
+                        <i class="fa-solid fa-chart-pie"></i> Reports
+                    </a></li>
+
+                <li><a href="settings.html">
+                        <i class="fa-solid fa-gear"></i> Settings
+                    </a></li>
+
+                <li><a href="login.html">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </a></li>
+            </ul>
+        </aside>
+
+        <main class="movement-main">
+
+            <div class="movement-heading">
+                <div>
+                    <h2>Stock Movement Management</h2>
+                    <p>Track incoming, outgoing and adjusted inventory.</p>
+                </div>
+            </div>
+
+            <div class="movement-summary">
+
+                <div class="movement-card">
+                    <i class="fa-solid fa-list"></i>
+                    <h3>Total Movements</h3>
+                    <p id="totalMovements">0</p>
+                </div>
+
+                <div class="movement-card">
+                    <i class="fa-solid fa-arrow-down"></i>
+                    <h3>Stock In</h3>
+                    <p id="stockInCount">0</p>
+                </div>
+
+                <div class="movement-card">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    <h3>Stock Out</h3>
+                    <p id="stockOutCount">0</p>
+                </div>
+
+            </div>
+
+            <section class="movement-form-section">
+
+                <h3>Record Stock Movement</h3>
+
+                <form id="movementForm">
+
+                    <div class="movement-form-grid">
+
+                        <div class="form-group">
+                            <label for="movementProduct">Select Product</label>
+
+                            <select id="movementProduct" required>
+                                <option value="">Choose a product</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="movementType">Movement Type</label>
+
+                            <select id="movementType" required>
+                                <option value="in">Stock In</option>
+                                <option value="out">Stock Out</option>
+                                <option value="adjustment">Stock Adjustment</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="movementQuantity">
+                                Quantity
+                            </label>
+
+                            <input type="number" id="movementQuantity" min="1" step="1" placeholder="Enter quantity"
+                                required>
+                            <small id="quantityHint">
+                                Enter the number of units received.
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="movementReason">Reason</label>
+
+                            <select id="movementReason" required>
+                                <option value="">Select reason</option>
+                                <option value="New stock received">New stock received</option>
+                                <option value="Sale">Sale</option>
+                                <option value="Customer return">Customer return</option>
+                                <option value="Damaged goods">Damaged goods</option>
+                                <option value="Stock correction">Stock correction</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="add-btn">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Record Movement
+                    </button>
+
+                    <p id="movementMessage" role="status" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+            <section class="movement-history">
+
+                <div class="movement-history-heading">
+                    <h3>Movement History</h3>
+
+                    <input type="text" id="movementSearch" placeholder="Search movements...">
+                </div>
+
+                <div class="movement-table-wrapper">
+                    <table class="movement-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Previous Stock</th>
+                                <th>New Stock</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="movementTableBody">
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/stock-movements.js"></script>
+
+</body>
+
+</html>
