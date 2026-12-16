@@ -1,14 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventrixa</title>
+    <title>Suppliers - Inventrixa</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
+    <header class="header">
+        <div class="logo">
+            <h1>Inventrixa</h1>
+            <p>Inventory and Order Management System</p>
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="Search...">
+        </div>
+
+        <div class="user">
+            <span>🔔</span>
+            <span>👤 Paul</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <ul>
+                <li><a href="index.html">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard
+                    </a></li>
+
+                <li><a href="products.html">
+                        <i class="fa-solid fa-boxes-stacked"></i> Inventory
+                    </a></li>
+
+                <li><a href="add-product.html">
+                        <i class="fa-solid fa-square-plus"></i> Add Product
+                    </a></li>
+
+                <li><a href="stock-movements.html">
+                        <i class="fa-solid fa-exchange-alt"></i> Stock Movements
+                    </a></li>
+
+                <li><a href="categories.html">
+                        <i class="fa-solid fa-tags"></i> Categories
+                    </a></li>
+
+                <li><a href="orders.html">
+                        <i class="fa-solid fa-cart-shopping"></i> Orders
+                    </a></li>
+
+                <li><a href="customers.html">
+                        <i class="fa-solid fa-users"></i> Customers
+                    </a></li>
+
+                <li><a href="suppliers.html" class="active">
+                        <i class="fa-solid fa-truck"></i> Suppliers
+                    </a></li>
+
+                <li><a href="sales.html">
+                        <i class="fa-solid fa-cash-register"></i> Sales
+                    </a></li>
+
+                <li><a href="reports.html">
+                        <i class="fa-solid fa-chart-pie"></i> Reports
+                    </a></li>
+
+                <li><a href="settings.html">
+                        <i class="fa-solid fa-gear"></i> Settings
+                    </a></li>
+
+                <li><a href="login.html">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </a></li>
+            </ul>
+        </aside>
+
+        <main class="supplier-main">
+
+            <div class="supplier-heading">
+                <div>
+                    <h2>Supplier Management</h2>
+                    <p>Manage your suppliers and their contact information.</p>
+                </div>
+
+                <button type="button" class="supplier-add-btn" id="showSupplierForm">
+                    <i class="fa-solid fa-plus"></i> Add Supplier
+                </button>
+            </div>
+
+            <!-- Supplier Summary -->
+            <div class="supplier-summary">
+
+                <div class="supplier-summary-card">
+                    <i class="fa-solid fa-truck"></i>
+                    <div>
+                        <h3 id="totalSuppliers">0</h3>
+                        <p>Total Suppliers</p>
+                    </div>
+                </div>
+
+                <div class="supplier-summary-card">
+                    <i class="fa-solid fa-user-check"></i>
+                    <div>
+                        <h3 id="activeSuppliers">0</h3>
+                        <p>Registered Suppliers</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Add/Edit Supplier Form -->
+            <section class="supplier-form-section" id="supplierFormSection">
+
+                <h3 id="supplierFormTitle">Register New Supplier</h3>
+
+                <form id="supplierForm">
+
+                    <input type="hidden" id="supplierId">
+
+                    <div class="supplier-form-grid">
+
+                        <div class="supplier-field">
+                            <label for="supplierName">Company Name</label>
+                            <input type="text" id="supplierName" placeholder="Enter company name" required>
+                        </div>
+
+                        <div class="supplier-field">
+                            <label for="contactPerson">Contact Person</label>
+                            <input type="text" id="contactPerson" placeholder="Enter contact person" required>
+                        </div>
+
+                        <div class="supplier-field">
+                            <label for="supplierPhone">Phone Number</label>
+                            <input type="tel" id="supplierPhone" placeholder="Enter phone number" required>
+                        </div>
+
+                        <div class="supplier-field">
+                            <label for="supplierEmail">Email Address</label>
+                            <input type="email" id="supplierEmail" placeholder="Enter email address">
+                        </div>
+
+                        <div class="supplier-field supplier-full-width">
+                            <label for="supplierAddress">Address</label>
+                            <textarea id="supplierAddress" placeholder="Enter supplier address" rows="3"
+                                required></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="supplier-form-actions">
+                        <button type="submit" class="supplier-save-btn" id="supplierSaveBtn">
+                            Save Supplier
+                        </button>
+
+                        <button type="button" class="supplier-cancel-btn" id="cancelSupplierForm">
+                            Cancel
+                        </button>
+                    </div>
+
+                    <p id="supplierMessage"></p>
+
+                </form>
+            </section>
+
+            <!-- Supplier List -->
+            <section class="supplier-list-section">
+
+                <div class="supplier-list-heading">
+                    <h3>Registered Suppliers</h3>
+
+                    <input type="text" id="supplierSearch" placeholder="Search suppliers...">
+                </div>
+
+                <div class="supplier-table-wrapper">
+                    <table class="supplier-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Company</th>
+                                <th>Contact Person</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="supplierTableBody">
+                            <tr>
+                                <td colspan="7">No suppliers registered yet.</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/suppliers.js"></script>
+
 </body>
+
 </html>
