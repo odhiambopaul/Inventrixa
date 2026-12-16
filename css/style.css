@@ -891,3 +891,243 @@ tr:hover {
         max-width: none;
     }
 }
+
+/* =====================================
+   CUSTOMER MANAGEMENT
+===================================== */
+
+.customer-main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.customer-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.customer-heading h2 {
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.customer-heading p {
+    color: #777;
+}
+
+.customer-add-btn,
+.customer-save-btn {
+    background: #5110b9;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.customer-add-btn:hover,
+.customer-save-btn:hover {
+    background: #3e0c91;
+}
+
+.customer-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.customer-summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.customer-summary-card>i {
+    font-size: 28px;
+    color: #5110b9;
+}
+
+.customer-summary-card h3 {
+    font-size: 25px;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.customer-summary-card p {
+    color: #777;
+}
+
+.customer-form-section,
+.customer-list-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+}
+
+.customer-form-section h3,
+.customer-list-heading h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.customer-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.customer-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.customer-field label {
+    font-weight: 600;
+    color: #444;
+}
+
+.customer-field input,
+.customer-list-heading input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.customer-field input:focus,
+.customer-list-heading input:focus {
+    outline: none;
+    border-color: #5110b9;
+}
+
+.customer-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.customer-cancel-btn {
+    background: #e5e7eb;
+    color: #333;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.customer-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.customer-list-heading h3 {
+    margin-bottom: 0;
+}
+
+.customer-list-heading input {
+    max-width: 280px;
+}
+
+.customer-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.customer-table th,
+.customer-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.customer-table th {
+    background: #f4f6f9;
+    color: #2c3e50;
+}
+
+.customer-table td {
+    color: #555;
+}
+
+.customer-table tr:hover td {
+    background: #fafafa;
+}
+
+.customer-table button {
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.customer-edit-btn {
+    background: #e8f0fe;
+    color: #2563eb;
+}
+
+.customer-delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+#customerMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .customer-main {
+        padding: 20px;
+    }
+
+    .customer-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .customer-heading,
+    .customer-list-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .customer-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-add-btn {
+        width: 100%;
+    }
+
+    .customer-list-heading input {
+        max-width: none;
+    }
+}
