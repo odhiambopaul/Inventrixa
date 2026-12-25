@@ -1,14 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventrixa</title>
+    <title>Inventrixa | Orders</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
+    <header class="header">
+        <div class="logo">
+            <h1>Inventrixa</h1>
+            <p>Inventory and Order Management System</p>
+        </div>
+
+        <div class="search">
+            <input type="text" id="headerOrderSearch" placeholder="Search orders...">
+
+        </div>
+
+        <div class="user">
+            <span>🔔 Notifications</span>
+            <span>👤 Paul</span>
+        </div>
+    </header>
+
+
+    <div class="container">
+
+        <div class="sidebar">
+            <ul>
+                <li><a href="index.html"><i class="fa-solid fa-gauge"></i>Dashboard</a></li>
+                <li><a href="products.html"><i class="fa-solid fa-box"></i>Inventory</a></li>
+                <li><a href="add-product.html"><i class="fa-solid fa-plus"></i>Add Product</a></li>
+                <li><a href="stock-movements.html"><i class="fa-solid fa-arrow-right-arrow-left"></i>Stock Movements</a>
+                </li>
+                <li><a href="categories.html"><i class="fa-solid fa-layer-group"></i>Categories</a></li>
+                <li><a href="orders.html" class="active"><i class="fa-solid fa-cart-shopping"></i>Orders</a></li>
+                <li><a href="customers.html"><i class="fa-solid fa-users"></i>Customers</a></li>
+                <li><a href="suppliers.html"><i class="fa-solid fa-truck"></i>Suppliers</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-chart-line"></i>Sales</a></li>
+                <li><a href="reports.html"><i class="fa-solid fa-file-lines"></i>Reports</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+                <li><a href="login.html"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+            </ul>
+        </div>
+
+        <main class="order-main">
+
+            <div class="order-heading">
+                <div>
+                    <h1>Order Management</h1>
+                    <p>Create, track and manage customer orders.</p>
+                </div>
+
+                <button type="button" id="showOrderForm" class="order-add-btn">
+                    <i class="fa-solid fa-plus"></i> Create Order
+                </button>
+            </div>
+
+            <!-- ORDER SUMMARY -->
+
+            <section class="order-summary">
+
+                <div class="order-summary-card">
+                    <h3>Total Orders</h3>
+                    <h2 id="totalOrders">0</h2>
+                </div>
+
+                <div class="order-summary-card">
+                    <h3>Pending Orders</h3>
+                    <h2 id="pendingOrders">0</h2>
+                </div>
+
+                <div class="order-summary-card">
+                    <h3>Completed Orders</h3>
+                    <h2 id="completedOrders">0</h2>
+                </div>
+
+                <div class="order-summary-card">
+                    <h3>Total Order Value</h3>
+                    <h2 id="totalOrderValue">KSh 0.00</h2>
+                </div>
+
+            </section>
+
+            <!-- CREATE ORDER FORM -->
+
+            <section id="orderFormSection" class="order-form-section">
+
+                <div class="order-section-heading">
+                    <h2 id="orderFormTitle">Create New Order</h2>
+                    <button type="button" id="cancelOrderForm" class="order-cancel-btn">
+                        Close
+                    </button>
+                </div>
+
+                <form id="orderForm">
+
+                    <input type="hidden" id="orderId">
+
+                    <div class="order-form-grid">
+
+                        <div class="order-field">
+                            <label for="orderCustomer">Select Customer</label>
+                            <select id="orderCustomer" required>
+                                <option value="">Choose a customer</option>
+                            </select>
+                        </div>
+
+                        <div class="order-field">
+                            <label for="orderDate">Order Date</label>
+                            <input type="date" id="orderDate" required>
+                        </div>
+
+                        <div class="order-field">
+                            <label for="orderStatus">Order Status</label>
+                            <select id="orderStatus" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Processing">Processing</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="order-items-heading">
+                        <h3>Order Items</h3>
+                        <button type="button" id="addOrderItem" class="order-add-item-btn">
+                            <i class="fa-solid fa-plus"></i> Add Product
+                        </button>
+                    </div>
+
+                    <div id="orderItemsContainer"></div>
+
+                    <div class="order-total">
+                        <span>Order Total:</span>
+                        <strong id="orderTotal">KSh 0.00</strong>
+                    </div>
+
+                    <div class="order-field">
+                        <label for="orderNotes">Order Notes (Optional)</label>
+                        <textarea id="orderNotes" rows="3" placeholder="Additional order information..."></textarea>
+                    </div>
+
+                    <p id="orderMessage"></p>
+
+                    <div class="order-form-actions">
+                        <button type="submit" id="orderSaveBtn" class="order-save-btn">
+                            Save Order
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- ORDER HISTORY -->
+
+            <section class="order-list-section">
+
+                <div class="order-list-heading">
+                    <h2>Order History</h2>
+
+                    <div class="order-filters">
+                        <input type="search" id="orderSearch" placeholder="Search orders...">
+
+                        <select id="orderStatusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="order-table-wrapper">
+                    <table class="order-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderTableBody">
+                            <tr>
+                                <td colspan="7">No orders recorded yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/orders.js"></script>
+
 </body>
+
 </html>

@@ -41,6 +41,12 @@ body {
     border-radius: 6px;
 }
 
+@media (min-width: 701px) {
+    .header .search {
+        flex-shrink: 0;
+    }
+}
+
 .user {
 
     display: flex;
@@ -1130,4 +1136,376 @@ tr:hover {
     .customer-list-heading input {
         max-width: none;
     }
+}
+
+/* =====================================
+   ORDER MANAGEMENT
+===================================== */
+
+.order-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.order-heading,
+.order-section-heading,
+.order-list-heading,
+.order-items-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.order-heading {
+    margin-bottom: 25px;
+}
+
+.order-heading h1 {
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.order-heading p {
+    color: #6b7280;
+}
+
+.order-add-btn,
+.order-save-btn,
+.order-add-item-btn {
+    background: #5110b9;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.order-add-btn:hover,
+.order-save-btn:hover,
+.order-add-item-btn:hover {
+    background: #3f0d91;
+}
+
+/* SUMMARY CARDS */
+
+.order-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.order-summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.order-summary-card h3 {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+.order-summary-card h2 {
+    color: #1f2937;
+    font-size: 23px;
+}
+
+/* FORM SECTIONS */
+
+.order-form-section,
+.order-list-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.order-form-section {
+    display: none;
+}
+
+.order-section-heading {
+    margin-bottom: 25px;
+}
+
+.order-section-heading h2,
+.order-list-heading h2,
+.order-items-heading h3 {
+    color: #1f2937;
+}
+
+.order-cancel-btn {
+    background: #e5e7eb;
+    color: #374151;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.order-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.order-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.order-field label {
+    color: #374151;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.order-field input,
+.order-field select,
+.order-field textarea,
+.order-filters input,
+.order-filters select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.order-field input:focus,
+.order-field select:focus,
+.order-field textarea:focus,
+.order-filters input:focus,
+.order-filters select:focus {
+    border-color: #5110b9;
+}
+
+.order-items-heading {
+    margin: 15px 0;
+}
+
+.order-item-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.order-item-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.order-item-field label {
+    font-size: 13px;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+.order-item-field select,
+.order-item-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+}
+
+.order-remove-item {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.order-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    margin: 15px 0;
+    border-top: 1px solid #e5e7eb;
+    font-size: 18px;
+}
+
+.order-total strong {
+    color: #5110b9;
+    font-size: 22px;
+}
+
+.order-form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#orderMessage {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+/* ORDER HISTORY */
+
+.order-list-heading {
+    margin-bottom: 20px;
+}
+
+.order-filters {
+    display: flex;
+    gap: 10px;
+}
+
+.order-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.order-table th,
+.order-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.order-table th {
+    background: #f9fafb;
+    color: #374151;
+}
+
+.order-table td {
+    color: #4b5563;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.order-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.order-status.processing {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.order-status.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.order-status.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.order-action-btn {
+    padding: 7px 9px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 4px;
+}
+
+.order-view-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.order-edit-btn {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.order-delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .order-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .order-item-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .order-main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .order-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-list-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .order-filters {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .order-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .order-item-row {
+        grid-template-columns: 1fr;
+    }
+
+    .order-form-section,
+    .order-list-section {
+        padding: 16px;
+    }
+}
+
+.layout-container {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.layout-container .sidebar {
+    flex-shrink: 0;
 }
