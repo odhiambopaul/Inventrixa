@@ -26,8 +26,13 @@ body {
     padding: 20px 40px;
 }
 
-.logo h1 {
-    font-size: 26px;
+.logo img {
+    width: 320px;
+    height: 85px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
 }
 
 .search input {
