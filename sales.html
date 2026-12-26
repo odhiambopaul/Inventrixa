@@ -1,14 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventrixa</title>
-
+    <title>Inventrixa | Sales</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="images/inventrixa-logo.png.png" alt="Inventrixa">
+        </div>
+        <div class="search">
+            <input id="salesSearch" type="search" placeholder="Search sales...">
+        </div>
+
+        <div class="user">
+            <span>🔔 Notifications</span>
+            <span>👤 Paul</span>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a></li>
+                <li><a href="add-product.html"><i class="fa-solid fa-plus"></i> Add Product</a></li>
+                <li><a href="categories.html"><i class="fa-solid fa-tags"></i> Categories</a></li>
+                <li><a href="stock-movements.html"><i class="fa-solid fa-arrows-rotate"></i> Stock Movement</a></li>
+                <li><a href="orders.html"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+                <li><a href="customers.html"><i class="fa-solid fa-users"></i> Customers</a></li>
+                <li><a href="suppliers.html"><i class="fa-solid fa-truck"></i> Suppliers</a></li>
+                <li class="active"><a href="sales.html"><i class="fa-solid fa-money-bill"></i> Sales</a></li>
+                <li><a href="reports.html"><i class="fa-solid fa-chart-line"></i> Reports</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                <li><a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content sales-page">
+            <div class="inventory-page-heading">
+                <h1>Sales Management</h1>
+                <p>Track revenue and completed orders.</p>
+            </div>
+
+            <div class="inventory-stats">
+                <div class="inventory-stat">
+                    <div class="stat-icon revenue-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div>
+                        <span>Total Revenue</span>
+                        <strong id="salesTotal">KSh 0</strong>
+                    </div>
+                </div>
+
+                <div class="inventory-stat">
+                    <div class="stat-icon orders-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <span>Completed Sales</span>
+                        <strong id="salesCount">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="inventory-section-title">Sales History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTableBody"></tbody>
+            </table>
+        </main>
+    </div>
+    <script src="js/sales.js"></script>
 </body>
+
 </html>

@@ -41,18 +41,37 @@
                 <li><a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
             </ul>
         </aside>
-        <main>
-            <h2>Categories</h2>
-            <p>Product categories and the number of products in each.</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Category</th>
-                        <th>Products</th>
-                    </tr>
-                </thead>
-                <tbody id="categoryRows"></tbody>
-            </table>
+        <main class="main-content categories-page">
+            <div class="inventory-page-heading">
+                <h1>Product Categories</h1>
+                <p>Explore categories and the products assigned to each.</p>
+            </div>
+
+            <div class="inventory-stats">
+                <div class="inventory-stat">
+                    <div class="stat-icon category-icon">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <div>
+                        <span>Categories shown</span>
+                        <strong id="categoryCount">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="inventory-section-title">Category Breakdown</h2>
+
+            <div class="category-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Products</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoryRows"></tbody>
+                </table>
+            </div>
             <p id="categoryMessage" role="status"></p>
         </main>
     </div>

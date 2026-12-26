@@ -46,3 +46,18 @@ function renderCategories() {
 search.addEventListener("input", renderCategories);
 window.addEventListener("storage", renderCategories);
 renderCategories();
+
+const categoryRowsForCount = document.getElementById("categoryRows");
+const categoryCount = document.getElementById("categoryCount");
+
+function updateVisibleCategoryCount() {
+    categoryCount.textContent =
+        categoryRowsForCount.querySelectorAll("tr").length;
+}
+
+new MutationObserver(updateVisibleCategoryCount).observe(
+    categoryRowsForCount,
+    { childList: true }
+);
+
+updateVisibleCategoryCount();
