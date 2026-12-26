@@ -1,14 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventrixa</title>
-
+    <title>Inventrixa | Categories</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/categories.js" defer></script>
 </head>
-<body>
 
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="images/inventrixa-logo.png.png" alt="Inventrixa">
+        </div>
+        <div class="search">
+            <input id="categorySearch" type="search" placeholder="Search categories..." aria-label="Search categories">
+        </div>
+
+        <div class="user">
+            <span>🔔 Notifications</span>
+            <span>👤 Paul</span>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="index.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="products.html"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a></li>
+                <li><a href="add-product.html"><i class="fa-solid fa-square-plus"></i> Add Product</a></li>
+                <li><a href="categories.html" class="active"><i class="fa-solid fa-tags"></i> Categories</a></li>
+                <li><a href="orders.html"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+                <li><a href="customers.html"><i class="fa-solid fa-users"></i> Customers</a></li>
+                <li><a href="suppliers.html"><i class="fa-solid fa-truck"></i> Suppliers</a></li>
+                <li><a href="sales.html"><i class="fa-solid fa-cash-register"></i> Sales</a></li>
+                <li><a href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
+                <li><a href="stock-movements.html"><i class="fa-solid fa-exchange-alt"></i> Stock Movements</a></li>
+                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                <li><a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </aside>
+        <main>
+            <h2>Categories</h2>
+            <p>Product categories and the number of products in each.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Products</th>
+                    </tr>
+                </thead>
+                <tbody id="categoryRows"></tbody>
+            </table>
+            <p id="categoryMessage" role="status"></p>
+        </main>
+    </div>
 </body>
+
 </html>
